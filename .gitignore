@@ -1,0 +1,33 @@
+# Logs
+logs/
+*.log
+
+# Node.js
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local database credentials
+backend/employee-management/src/main/resources/application.properties
+
+# Uploaded employee photos
+backend/employee-management/uploads/
+
+# Java build output
+backend/employee-management/target/
+
+# Ignore generated Java files
+**/bin/
+**/target/

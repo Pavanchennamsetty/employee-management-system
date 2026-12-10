@@ -1,0 +1,14 @@
+
+POST http://localhost:8080/api/attendance
+###
+
+GET http://localhost:8080/api/attendance
+Content-Type: application/json
+
+{
+  "employeeId": 3,
+  "attendanceDate": "2026-11-11",
+  "checkIn": "09:30:00",
+  "checkOut": "18:00:00",
+  "status": "PRESENT"
+}
