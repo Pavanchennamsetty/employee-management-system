@@ -65,7 +65,12 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(request -> {
                 CorsConfiguration config = new CorsConfiguration();
                 config.setAllowedOrigins(
-                    List.of("http://localhost:5173")
+                    List.of(
+                        "http://localhost:5173",
+                        System.getenv("FRONTEND_URL") == null
+                        ? "http://localhost:5173"
+                        : System.getenv("FRONTEND_URL")
+                    )
                 );
                 config.setAllowedMethods(
                     List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
