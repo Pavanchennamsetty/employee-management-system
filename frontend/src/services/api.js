@@ -9,15 +9,21 @@ const api = axios.create({
     xsrfHeaderName: "X-XSRF-TOKEN"
 });
 
-// Fetch a CSRF token before every request that changes data
+
+// Fetch and attach CSRF token before every request that changes data
 api.interceptors.request.use(async (config) => {
     const method = (config.method || "get").toLowerCase();
 
     if (["post", "put", "patch", "delete"].includes(method)) {
-        await api.get("/api/auth/csrf");
+        const csrfResponse = await api.get("/api/auth/csrf");
+
+        config.headers = config.headers || {};
+
+        config.headers["X-XSRF-TOKEN"] = csrfResponse.data.token;
     }
 
     return config;
 });
+
 
 export default api;
