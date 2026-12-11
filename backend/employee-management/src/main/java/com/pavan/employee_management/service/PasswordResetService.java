@@ -43,6 +43,11 @@ public class PasswordResetService {
     }
 
     public void sendOtp() {
+        if (!emailService.isAvailable()) {
+            throw new IllegalStateException(
+                "Password reset by email is currently unavailable."
+            );
+        }
 
         adminRepository.findByUsername(adminUsername)
                 .orElseThrow(() ->
