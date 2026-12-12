@@ -132,9 +132,10 @@ public class SecurityConfig {
         @Override
         public String resolveCsrfTokenValue(HttpServletRequest request, CsrfToken csrfToken) {
             String headerValue = request.getHeader(csrfToken.getHeaderName());
+            
             return StringUtils.hasText(headerValue)
-                    ? this.plain.resolveCsrfTokenValue(request, csrfToken)
-                    : this.xor.resolveCsrfTokenValue(request, csrfToken);
+                   ? this.plain.resolveCsrfTokenValue(request, csrfToken)
+                   : this.xor.resolveCsrfTokenValue(request, csrfToken);
         }
     }
 }
